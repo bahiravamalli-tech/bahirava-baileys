@@ -1,65 +1,70 @@
-# <div align='center'>Diks Baileys</div>
+⚡ BAHIRAVA BAILEYS
 
-<p align="center">
-  <img src="https://ar-hosting.pages.dev/f/JRDDAODQOFHVO4CUMVWVARLWJZDPNOHAFKBR4XVHY7GFQI7VDM" width="180" alt="Diks Baileys"/>
-</p>
+<div align="center">  <img src="https://ar-hosting.pages.dev/f/JRDDAODQOFHVO4CUMVWVARLWJZDPNOHAFKBR4XVHY7GFQI7VDM" width="180" alt="Bahirava Baileys"/>  <h1>BAHIRAVA BAILEYS</h1>Advanced WhatsApp Web API Library
 
-<div align='center'>
+""License" (https://img.shields.io/badge/license-MIT-blue.svg)" (LICENSE)
+""GitHub" (https://img.shields.io/badge/source-GitHub-black.svg)" (https://github.com/bahiravamalli-tech/bahirava-baileys)
+""Node" (https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)" (package.json)
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![GitHub](https://img.shields.io/badge/source-GitHub-black.svg)](https://github.com/Diks-Kalcer/baileys-Diks)
-[![Node](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](package.json)
+BAHIRAVA BAILEYS is a WebSocket-based library for interacting with WhatsApp Web.
 
-**Diks Baileys** is a WebSockets library for interacting with WhatsApp Web.
-This project is a fork built on top of the original [Baileys](https://github.com/WhiskeySockets/Baileys) by WhiskeySockets, with custom improvements by Diks-Kalcer.
+This project is a customized fork built on top of the original "Baileys" (https://github.com/WhiskeySockets/Baileys) library, with additional improvements and features developed by BAHIRAVA.
 
-</div>
+Developer: "@DG_BAHIRAVA" (https://t.me/DG_BAHIRAVA)
+
+</div>---
+
+📦 Installation
+
+Install directly from GitHub:
+
+npm install github:bahiravamalli-tech/bahirava-baileys
+
+Or add it manually to your "package.json":
+
+{
+  "dependencies": {
+    "@whiskeysockets/baileys": "github:bahiravamalli-tech/bahirava-baileys"
+  }
+}
+
+Existing Baileys Projects
+
+Already have a bot built using the original "@whiskeysockets/baileys"?
+
+You don't need to change your existing "require" or "import" statements.
+
+Simply replace the dependency with:
+
+{
+  "dependencies": {
+    "@whiskeysockets/baileys": "github:bahiravamalli-tech/bahirava-baileys"
+  }
+}
+
+You can continue using:
+
+const baileys = require('@whiskeysockets/baileys');
+
+Install a Specific Version
+
+npm install github:bahiravamalli-tech/bahirava-baileys#main
 
 ---
 
-## Installation
-Install directly from GitHub (not published on npm registry):
-```bash
-npm install github:Diks-Kalcer/baileys-Diks
-```
+📥 Import
 
-Or add it to your `package.json` manually:
-```json
-"dependencies": {
-  "@whiskeysockets/baileys": "Diks-Kalcer/baileys-Diks"
-}
-```
-
-Already have a bot built on the original `@whiskeysockets/baileys` and don't want to change every
-`require`/`import` in your codebase? Alias the dependency name instead, so the original package
-name points to this fork:
-```json
-"dependencies": {
-  "@whiskeysockets/baileys": "github:Diks-Kalcer/baileys-Diks"
-}
-```
-With this alias, keep using `require('@whiskeysockets/baileys')` in your code as-is — npm will
-resolve it to this fork under the hood.
-
-You can also pin to a specific branch or commit:
-```bash
-npm install github:Diks-Kalcer/baileys-Diks#main
-```
-
-## Import
-```javascript
 const {
   default: makeWASocket,
-  // other exports
+  Browsers
 } = require('@whiskeysockets/baileys');
-```
 
 ---
 
-# Connecting To WhatsApp
+🔗 Connecting To WhatsApp
 
-## With QR Code
-```javascript
+QR Code Connection
+
 const {
   default: makeWASocket,
   Browsers
@@ -69,10 +74,9 @@ const client = makeWASocket({
   browser: Browsers.ubuntu('Chrome'),
   printQRInTerminal: true
 });
-```
 
-## Connect With Pairing Code
-```javascript
+Pairing Code Connection
+
 const {
   default: makeWASocket,
   fetchLatestWAWebVersion,
@@ -83,78 +87,91 @@ const client = makeWASocket({
   browser: Browsers.ubuntu('Chrome'),
   printQRInTerminal: false,
   version: await fetchLatestWAWebVersion(),
-  aiLabel: false // set true to show an AI label on messages sent by the bot
-  // other options
+  aiLabel: false
 });
 
 const number = "628XXXXXXXXXX";
-const code = await client.requestPairingCode(number.trim()); // or (number, "YYYYYYYY") for a custom pairing code
+
+const code = await client.requestPairingCode(
+  number.trim()
+);
 
 console.log("Your pairing code: " + code);
-```
 
-# Storing Data
-```javascript
+Custom Pairing Code
+
+const code = await client.requestPairingCode(
+  number.trim(),
+  "BAHIRAVA"
+);
+
+console.log("Custom Pairing Code: " + code);
+
+---
+
+💾 Storing Data
+
 const {
   default: makeWASocket,
   makeInMemoryStore
 } = require('@whiskeysockets/baileys');
+
 const pino = require('pino');
 
 const store = makeInMemoryStore({
-  logger: pino().child({ level: 'silent', stream: 'store' })
+  logger: pino().child({
+    level: 'silent',
+    stream: 'store'
+  })
 });
+
 const client = makeWASocket({
-  // options
+  // Your options
 });
+
 store.bind(client.ev);
 
 client.ev.on('contacts.upsert', () => {
-  console.log('New contact: ' + Object.values(store.contacts()));
+  console.log('New contact:', Object.values(store.contacts));
 });
-```
 
-# Sending Messages
+---
 
-## Send / relay a message with `noSelfSync`
+📤 Sending Messages
 
-`noSelfSync` is a `relayMessage` option (private/1-on-1 chats only) that controls whether the
-message is also synced to your **other own linked devices** (other phones/WhatsApp Web sessions
-logged into the same account). It does not affect delivery to the recipient.
+Send Message With noSelfSync
 
-- **`noSelfSync: true`** — the message is sent to the recipient as normal, but is **not** synced
-  to your other own devices. Useful when you don't want a message to show up on your other
-  linked sessions (e.g. silent/automated sends from a bot account).
-- **`noSelfSync: false`** (default) — normal behavior. The message is sent to the recipient and
-  also synced to your other own devices, so it appears everywhere you're logged in, just like
-  sending from the official WhatsApp app.
+"noSelfSync" is a "relayMessage" option that controls whether messages are synchronized to your other linked WhatsApp devices.
 
-```javascript
-// Sent to the recipient, but NOT synced to your other devices
+- "noSelfSync: true" — Prevents synchronization to your other linked devices.
+- "noSelfSync: false" — Uses the default synchronization behavior.
+
 await client.relayMessage(m.chat, {
-  conversation: "Hello from Diks Baileys"
+  conversation: "Hello from BAHIRAVA BAILEYS"
 }, {
   noSelfSync: true
 });
 
-// Sent to the recipient AND synced to your other devices (default behavior)
+Default Synchronization
+
 await client.relayMessage(m.chat, {
-  conversation: "Hello from Diks Baileys"
+  conversation: "Hello from BAHIRAVA BAILEYS"
 }, {
   noSelfSync: false
 });
 
-// Also works through sendMessage
+Send Message
+
 await client.sendMessage(m.chat, {
-  text: "Hello from Diks Baileys"
+  text: "Hello from BAHIRAVA BAILEYS"
 }, {
   noSelfSync: true
 });
-```
 
-## Send an orderMessage
-```javascript
+Send Order Message
+
 const fs = require('fs');
+
 const thumbnail = fs.readFileSync('./thumb.jpg');
 
 await client.sendMessage(m.chat, {
@@ -163,11 +180,12 @@ await client.sendMessage(m.chat, {
   orderTitle: "My Store",
   totalAmount1000: 72502,
   totalCurrencyCode: "IDR"
-}, { quoted: m });
-```
+}, {
+  quoted: m
+});
 
-## Send a pollResultSnapshotMessage
-```javascript
+Send Poll Result Snapshot
+
 await client.sendMessage(m.chat, {
   pollResultMessage: {
     name: "My Poll",
@@ -176,44 +194,49 @@ await client.sendMessage(m.chat, {
       { optionName: "Option 2" }
     ],
     newsletter: {
-      newsletterName: "0X8 - Society",
+      newsletterName: "BAHIRAVA CHANNEL",
       newsletterJid: "120363424944937940@newsletter"
     }
   }
 });
-```
 
-## Send a productMessage
-```javascript
+Send Product Message
+
 await client.relayMessage(m.chat, {
   productMessage: {
     title: "Product.pdf",
     description: "Product description",
-    thumbnail: { url: "./thumb.jpg" },
+    thumbnail: {
+      url: "./thumb.jpg"
+    },
     productId: "EXAMPLE_TOKEN",
     retailerId: "EXAMPLE_RETAILER_ID",
     url: "https://example.com",
-    body: "Body text",
-    footer: "Footer",
+    body: "Body",
+    footer: "BAHIRAVA BAILEYS",
     buttons: [
       {
         name: "cta_url",
-        buttonParamsJson: "{\"display_text\":\"Visit\",\"url\":\"https://example.com\"}"
+        buttonParamsJson: JSON.stringify({
+          display_text: "Visit",
+          url: "https://example.com"
+        })
       }
     ],
     priceAmount1000: 72502,
     currencyCode: "IDR"
   }
 });
-```
 
-## Send an interactiveMessage
-```javascript
+Send Interactive Message
+
 await client.sendMessage(m.chat, {
-  image: { url: "./img.jpg" },
-  text: "body",
-  title: "title", // required when sending media
-  footer: "footer",
+  image: {
+    url: "./img.jpg"
+  },
+  text: "Body",
+  title: "BAHIRAVA MENU",
+  footer: "BAHIRAVA BAILEYS",
   interactiveButtons: [
     {
       name: "single_select",
@@ -223,219 +246,237 @@ await client.sendMessage(m.chat, {
     }
   ],
   messageParams: JSON.stringify({
-    bottom_sheet: {
-      /** other params **/
-    }
+    bottom_sheet: {}
   })
 });
-```
 
-## Send a member label
-```javascript
+Send Group Label
+
 await client.sendMessage(m.chat, {
   groupLabel: {
-    labelText: "Tagged members appear here"
+    labelText: "BAHIRAVA MEMBERS"
   }
 });
-```
 
-## Send a message to group members
-```javascript
+Send Message To Group Members
+
 await client.sendMessageMembers(m.chat, {
   extendedTextMessage: {
     text: "Hello members"
   }
 }, {});
-```
 
-# Simple sendMessage Helpers
+---
 
-## Send text
-```javascript
-await client.sendText(m.chat, "Hello!", {
-  contextInfo: {
-    mentionedJid: [m.chat]
-  }
-}, {
-  key: {
-    remoteJid: "status@broadcast",
-    participant: m.sender,
-    fromMe: true
+🛠️ Simple SendMessage Helpers
+
+Send Text
+
+await client.sendText(
+  m.chat,
+  "Hello from BAHIRAVA!",
+  {
+    contextInfo: {
+      mentionedJid: [m.chat]
+    }
   },
-  message: {
-    conversation: "\0"
+  {
+    key: {
+      remoteJid: "status@broadcast",
+      participant: m.sender,
+      fromMe: true
+    },
+    message: {
+      conversation: "\0"
+    }
   }
-});
-```
+);
 
-## Send image
-```javascript
-await client.sendImage(m.chat, { url: "./img.jpg" }, "Caption", {
-  contextInfo: {
-    mentionedJid: [m.chat]
-  }
-}, {
-  key: {
-    remoteJid: "status@broadcast",
-    participant: m.sender,
-    fromMe: true
-  },
-  message: {
-    conversation: "\0"
-  }
-});
-```
+Send Image
 
-## Send video
-```javascript
-await client.sendVideo(m.chat, { url: "./video.mp4" }, "Caption", {
-  contextInfo: {
-    mentionedJid: [m.chat]
-  }
-}, {
-  key: {
-    remoteJid: "status@broadcast",
-    participant: m.sender,
-    fromMe: true
-  },
-  message: {
-    conversation: "\0"
-  }
-});
-```
+await client.sendImage(
+  m.chat,
+  { url: "./img.jpg" },
+  "BAHIRAVA BAILEYS",
+  {},
+  {}
+);
 
-## Send audio
-```javascript
-await client.sendAudio(m.chat, { url: "./audio.mp3" }, {
-  contextInfo: {
-    mentionedJid: [m.chat]
-  }
-}, {
-  key: {
-    remoteJid: "status@broadcast",
-    participant: m.sender,
-    fromMe: true
-  },
-  message: {
-    conversation: "\0"
-  }
-});
-```
+Send Video
 
-## Send location
-```javascript
-await client.sendLocation(m.chat, "Caption", 90.0, 90.0, "https://example.com", "1234567890", {
-  contextInfo: {
-    mentionedJid: [m.chat]
-  }
-}, {
-  key: {
-    remoteJid: "status@broadcast",
-    participant: m.sender,
-    fromMe: true
-  },
-  message: {
-    conversation: "\0"
-  }
-});
-```
+await client.sendVideo(
+  m.chat,
+  { url: "./video.mp4" },
+  "BAHIRAVA VIDEO",
+  {},
+  {}
+);
 
-## Send poll
-```javascript
-await client.sendPoll(m.chat, "Pick one", ["1", "2", "3"], true, {
-  contextInfo: {
-    mentionedJid: [m.chat]
-  }
-}, {
-  key: {
-    remoteJid: "status@broadcast",
-    participant: m.sender,
-    fromMe: true
-  },
-  message: {
-    conversation: "\0"
-  }
-});
-```
+Send Audio
 
-## Send quiz
-```javascript
-await client.sendQuiz(m.chat, "Quiz question", ["1", "2", "3"], "2", {
-  contextInfo: {
-    mentionedJid: [m.chat]
-  }
-}, {
-  key: {
-    remoteJid: "status@broadcast",
-    participant: m.sender,
-    fromMe: true
-  },
-  message: {
-    conversation: "\0"
-  }
-});
-```
+await client.sendAudio(
+  m.chat,
+  { url: "./audio.mp3" },
+  {},
+  {}
+);
 
-## Send status mention
-```javascript
+Send Location
+
+await client.sendLocation(
+  m.chat,
+  "BAHIRAVA LOCATION",
+  90.0,
+  90.0,
+  "https://example.com",
+  "1234567890",
+  {},
+  {}
+);
+
+Send Poll
+
+await client.sendPoll(
+  m.chat,
+  "Choose one",
+  ["Option 1", "Option 2", "Option 3"],
+  true,
+  {},
+  {}
+);
+
+Send Quiz
+
+await client.sendQuiz(
+  m.chat,
+  "Quiz question",
+  ["Option 1", "Option 2", "Option 3"],
+  "Option 2",
+  {},
+  {}
+);
+
+Send Status Mention
+
 await client.statusMention(m.chat, {
   extendedTextMessage: {
     text: "Mentioned in status"
   }
 });
-```
 
 ---
 
-# UI Helpers (buttons & menus)
+🎨 UI Helpers (Buttons & Menus)
 
-Easy builders for interactive messages, exported from the package root.
-Grouping rules: quick replies only (max 10), or call-to-action buttons only
-(max 3). A single-select list stands alone as the only button.
+Build interactive WhatsApp messages using the available UI helper exports.
 
-```javascript
-import { uiMessage, menuMessage, quickReply, urlButton, callButton, copyButton, listButton, selectedButtonId } from 'baileys-diks';
+Import UI Helpers
 
-// Quick replies
+const {
+  uiMessage,
+  menuMessage,
+  quickReply,
+  urlButton,
+  callButton,
+  copyButton,
+  listButton,
+  selectedButtonId
+} = require('@whiskeysockets/baileys');
+
+Quick Reply Buttons
+
 await sock.sendMessage(jid, uiMessage({
-  headerTitle: 'My Bot',
-  body: 'Pick one:',
-  footer: 'My Store',
-  buttons: [quickReply('Menu', '.menu'), quickReply('Ping', '.ping')]
-}));
-
-// Call-to-action buttons
-await sock.sendMessage(jid, uiMessage({
-  body: 'Visit us:',
+  headerTitle: 'BAHIRAVA BOT',
+  body: 'Choose an option:',
+  footer: 'BAHIRAVA BAILEYS',
   buttons: [
-    urlButton('Open store', 'https://example.com'),
-    callButton('Call owner', '6281234567890'),
-    copyButton('Copy code', 'PROMO10')
+    quickReply('Menu', '.menu'),
+    quickReply('Ping', '.ping')
   ]
 }));
 
-// Single-select menu list
-await sock.sendMessage(jid, menuMessage({
-  title: 'My Bot',
-  body: 'Choose a category:',
-  buttonTitle: 'Open menu',
-  sections: [{ title: 'Categories', rows: [
-    { title: 'Games', description: '10 commands', id: '.menu game' },
-    { title: 'Tools', description: '14 commands', id: '.menu tools' }
-  ]}]
+Call-To-Action Buttons
+
+await sock.sendMessage(jid, uiMessage({
+  body: 'Welcome to BAHIRAVA!',
+  buttons: [
+    urlButton('Open Website', 'https://example.com'),
+    callButton('Contact Developer', '6281234567890'),
+    copyButton('Copy Code', 'BAHIRAVA')
+  ]
 }));
 
-// Read the tapped id from an incoming message
+Single Select Menu
+
+await sock.sendMessage(jid, menuMessage({
+  title: 'BAHIRAVA MENU',
+  body: 'Choose a category:',
+  buttonTitle: 'Open Menu',
+  sections: [
+    {
+      title: 'Categories',
+      rows: [
+        {
+          title: 'Games',
+          description: 'Game commands',
+          id: '.menu game'
+        },
+        {
+          title: 'Tools',
+          description: 'Useful tools',
+          id: '.menu tools'
+        }
+      ]
+    }
+  ]
+}));
+
+Read Selected Button ID
+
 const id = selectedButtonId(message);
-```
 
 ---
 
-# Credits
+✨ BAHIRAVA BAILEYS FEATURES
 
-Diks Baileys is a fork of [Baileys](https://github.com/WhiskeySockets/Baileys), originally created by
-[Adhiraj Singh](https://github.com/adiwajshing) and maintained by the WhiskeySockets community.
-All credit for the underlying protocol implementation goes to the original authors and contributors.
+- QR Code Connection Support
+- Pairing Code Support
+- Custom Pairing Code Support
+- Rich Message Support
+- Interactive Message Support
+- WhatsApp Channel Support
+- Channel ID Checking Support
+- Message Synchronization Options
+- UI Buttons & Menu Helpers
+- Additional Custom Improvements
+
+---
+
+📜 Credits
+
+BAHIRAVA BAILEYS is a customized fork of the original "Baileys" (https://github.com/WhiskeySockets/Baileys) library.
+
+Original project created by "Adhiraj Singh" (https://github.com/adiwajshing) and maintained by the "WhiskeySockets community" (https://github.com/WhiskeySockets).
+
+All credits for the original protocol implementation belong to their respective developers and contributors.
+
+BAHIRAVA DEVELOPMENT
+
+Developer: @DG_BAHIRAVA
+
+Package: BAHIRAVA BAILEYS
+
+Version: 0.1.1
+
+---
+
+<div align="center">⚡ BAHIRAVA BAILEYS ⚡
+
+POWERED BY BAHIRAVA DEVELOPMENT
+
+Made with ❤️ by @DG_BAHIRAVA
+
+</div> original authors and contributors.
 See [LICENSE](LICENSE) for the full license text and copyright notices.
 
 # Contributing
