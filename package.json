@@ -1,5 +1,5 @@
 {
-  "name": "baileys-diks",
+  "name": "bahirava-baileys",
   "type": "module",
   "version": "7.3.1-diks.2",
   "description": "A WebSockets library for interacting with WhatsApp Web \u2014 Diks-Kalcer fork of Baileys, updated to upstream 7.3.1",
@@ -12,13 +12,13 @@
     "signal-protocol",
     "automation"
   ],
-  "homepage": "https://github.com/Diks-Kalcer/Baileys-Diks",
+  "homepage": "https://github.com/Diks-Kalcer/bahirava-baileys",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Diks-Kalcer/Baileys-Diks.git"
+    "url": "git+https://github.com/Diks-Kalcer/bahirava-baileys.git"
   },
   "license": "MIT",
-  "author": "Diks-Kalcer",
+  "author": "bahirava-baileys",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
   "files": [
