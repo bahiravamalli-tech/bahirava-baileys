@@ -387,6 +387,50 @@ await client.statusMention(m.chat, {
 
 ---
 
+# UI Helpers (buttons & menus)
+
+Easy builders for interactive messages, exported from the package root.
+Grouping rules: quick replies only (max 10), or call-to-action buttons only
+(max 3). A single-select list stands alone as the only button.
+
+```javascript
+import { uiMessage, menuMessage, quickReply, urlButton, callButton, copyButton, listButton, selectedButtonId } from 'baileys-diks';
+
+// Quick replies
+await sock.sendMessage(jid, uiMessage({
+  headerTitle: 'My Bot',
+  body: 'Pick one:',
+  footer: 'My Store',
+  buttons: [quickReply('Menu', '.menu'), quickReply('Ping', '.ping')]
+}));
+
+// Call-to-action buttons
+await sock.sendMessage(jid, uiMessage({
+  body: 'Visit us:',
+  buttons: [
+    urlButton('Open store', 'https://example.com'),
+    callButton('Call owner', '6281234567890'),
+    copyButton('Copy code', 'PROMO10')
+  ]
+}));
+
+// Single-select menu list
+await sock.sendMessage(jid, menuMessage({
+  title: 'My Bot',
+  body: 'Choose a category:',
+  buttonTitle: 'Open menu',
+  sections: [{ title: 'Categories', rows: [
+    { title: 'Games', description: '10 commands', id: '.menu game' },
+    { title: 'Tools', description: '14 commands', id: '.menu tools' }
+  ]}]
+}));
+
+// Read the tapped id from an incoming message
+const id = selectedButtonId(message);
+```
+
+---
+
 # Credits
 
 Diks Baileys is a fork of [Baileys](https://github.com/WhiskeySockets/Baileys), originally created by

@@ -1,7 +1,7 @@
 {
   "name": "baileys-diks",
   "type": "module",
-  "version": "7.3.1-diks.1",
+  "version": "7.3.1-diks.2",
   "description": "A WebSockets library for interacting with WhatsApp Web \u2014 Diks-Kalcer fork of Baileys, updated to upstream 7.3.1",
   "keywords": [
     "baileys",
